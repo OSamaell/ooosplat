@@ -148,7 +148,7 @@ impl Raster<'_> {
             return None;
         }
         let c = view.camera;
-        let xy = measured.unwrap_or_else(|| [c.fx * x / z + c.cx, c.fy * y / z + c.cy]);
+        let xy = measured.unwrap_or([c.fx * x / z + c.cx, c.fy * y / z + c.cy]);
         let uv = [xy[0] / f64::from(c.width), xy[1] / f64::from(c.height)];
         if !uv.into_iter().all(|v| (0.0..1.0).contains(&v)) || !self.area.visible(uv) {
             return None;
