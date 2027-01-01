@@ -1024,7 +1024,7 @@ impl FrameMappingAssessment {
                     .and_then(|(pts, (num, den))| {
                         let num = num.parse::<u64>().ok()?;
                         let den = den.parse::<u64>().ok()?;
-                        (num > 0 && den > 0).then(|| pts as f64 * num as f64 / den as f64)
+                        (num > 0 && den > 0).then_some(pts as f64 * num as f64 / den as f64)
                     });
                 // ffprobe decimal seconds are rounded to microseconds.
                 expected
